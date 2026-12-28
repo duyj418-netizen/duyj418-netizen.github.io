@@ -43,7 +43,7 @@
       download.hidden = false;
     }
     title.textContent = localized(cert.name);
-    document.title = `${localized(cert.name)} | Duy`;
+    document.title = `${localized(cert.name)} | dangduy`;
     document.getElementById("document-description").textContent = localized(cert.desc);
     if (cert.masked) {
       // View-only: personal details are masked in the image itself; this only discourages casual saving.
