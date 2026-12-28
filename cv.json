@@ -25,8 +25,8 @@
         "vi": "Giới thiệu"
       },
       "text": {
-        "en": "Projects I have built in C++, embedded firmware, IoT and ADAS, shared as a reference for learning. Each download has a README.",
-        "vi": "Các dự án C++, firmware nhúng, IoT và ADAS mình đã làm, chia sẻ để bạn tham khảo và học theo. Mỗi file tải về đều có README."
+        "en": "These are projects I have made in C++, embedded firmware, IoT and ADAS. Download the code, run it and change it as you like.",
+        "vi": "Đây là các dự án C++, firmware nhúng, IoT và ADAS mình đã làm. Bạn cứ tải code về chạy thử rồi sửa theo ý mình."
       }
     },
     "projects": {
@@ -36,16 +36,16 @@
         "vi": "Dự án"
       },
       "subtitle": {
-        "en": "Embedded firmware, ADAS / AI and C++. The C++ projects were built at FPT with a mentor.",
-        "vi": "Firmware nhúng, ADAS / AI và C++. Các dự án C++ làm tại FPT cùng mentor."
+        "en": "Embedded firmware, ADAS / AI and C++.",
+        "vi": "Firmware nhúng, ADAS / AI và C++."
       },
       "items": [
         {
           "id": "s32k-bootloader",
           "name": "UART Bootloader for NXP S32K144",
           "desc": {
-            "en": "Bare-metal bootloader in C for the S32K144 EVB (ARM Cortex-M4): receives firmware as S-record lines over interrupt-driven LPUART, verifies each record checksum, stages the image in a separate flash region and only then copies it over the application, sets a valid flag and jumps to the app via VTOR/MSP. Includes a host protocol with ACK/NACK, heartbeat and timeout. What you can learn: UART interrupts, flash programming, memory layout, jumping to the application.",
-            "vi": "Bootloader bare-metal viết bằng C cho kit S32K144 EVB (ARM Cortex-M4): nhận firmware dạng S-record qua LPUART dùng ngắt, kiểm tra checksum từng dòng, ghi vào vùng flash tạm rồi mới chép đè ứng dụng, đặt cờ hợp lệ và nhảy sang ứng dụng qua VTOR/MSP. Có giao thức với máy tính gồm ACK/NACK, heartbeat và timeout. Học được: ngắt UART, ghi flash, bố cục bộ nhớ, chuyển sang ứng dụng."
+            "en": "A bootloader in C for the S32K144 EVB (ARM Cortex-M4). It receives S-record firmware over UART and checks the checksum of every line. The new image goes to a spare flash area first and is copied over the app only after all of it has arrived. Then it sets VTOR and MSP and jumps to the app. The PC side talks to it with ACK/NACK, a heartbeat and a timeout.",
+            "vi": "Bootloader viết bằng C cho kit S32K144 EVB (ARM Cortex-M4). Nó nhận firmware dạng S-record qua UART và kiểm tra checksum từng dòng. Bản mới được ghi vào vùng flash riêng, nhận đủ rồi mới chép đè lên ứng dụng. Sau đó bootloader đặt lại VTOR, MSP và chuyển sang chạy ứng dụng. Giao tiếp với máy tính có ACK/NACK, heartbeat và timeout."
           },
           "tech": "C, ARM Cortex-M4, S32K144, LPUART interrupts, FTFC flash, LPIT, S-record",
           "tags": [
@@ -61,8 +61,8 @@
             "AI / RL"
           ],
           "desc": {
-            "en": "MentorPi A1 robot car: the camera signal is sent to a laptop for image processing, and the car is trained to avoid obstacles and keep its lane. What you can learn: the path from camera to image processing, decision and vehicle control.",
-            "vi": "Xe robot MentorPi A1: tín hiệu camera truyền sang laptop để xử lý ảnh, huấn luyện xe tránh vật cản và bám làn. Học được: luồng từ camera tới xử lý ảnh, ra quyết định và điều khiển xe."
+            "en": "A MentorPi A1 robot car sends its camera signal to a laptop, which processes the images. The car is trained to avoid obstacles and stay in its lane.",
+            "vi": "Xe robot MentorPi A1 truyền tín hiệu camera sang laptop để xử lý ảnh. Xe được huấn luyện để tránh vật cản và bám làn."
           },
           "tech": "MentorPi A1, Image processing, Machine learning, Reinforcement learning"
         },
@@ -70,8 +70,8 @@
           "id": "music-player",
           "name": "C++ Music Player (MVC)",
           "desc": {
-            "en": "Console music player in C++17 with an MVC structure: playback queue, back/forward history, shuffle without repeats, indexed search by ID/title/artist/album and a BFS smart playlist — each feature built on the STL container that fits its access pattern. CMake build. What you can learn: MVC, choosing the right STL container, BFS.",
-            "vi": "Trình phát nhạc console C++17 theo mô hình MVC: hàng đợi phát, lịch sử trước/sau, trộn bài không lặp, tìm kiếm bằng chỉ mục theo ID/tên/nghệ sĩ/album và playlist thông minh bằng BFS — mỗi chức năng dùng container STL phù hợp. Build bằng CMake. Học được: mô hình MVC, chọn đúng container STL, BFS."
+            "en": "A console music player in C++17, split up with MVC and built with CMake. It has a queue, back and forward, shuffle without repeats, and search by ID, title, artist or album. The smart playlist uses BFS. Worth reading if you want to see when to use which STL container.",
+            "vi": "Trình phát nhạc chạy trên console, viết bằng C++17 theo MVC, build bằng CMake. Có hàng chờ, lùi/tiến bài, trộn bài không lặp, tìm theo ID, tên bài, ca sĩ hoặc album. Playlist thông minh dùng BFS. Hợp để xem khi nào nên dùng container STL nào."
           },
           "tech": "C++17, STL (list, unordered_map, map, set, stack, queue), CMake, MVC",
           "tags": [
@@ -83,8 +83,8 @@
           "id": "driving-assistant",
           "name": "Driving Assistant Simulation",
           "desc": {
-            "en": "C++17 console simulation of car driving-assistant logic: driver login by personal code, three configurable safe-speed levels, a P/R/N/D gear state machine with speed warnings, and binary-file persistence. What you can learn: enum state machines, binary file I/O.",
-            "vi": "Mô phỏng logic hỗ trợ lái xe bằng C++17: đăng nhập mã số cá nhân, 3 mức tốc độ an toàn, máy trạng thái cần số P/R/N/D kèm cảnh báo tốc độ, lưu dữ liệu file nhị phân. Học được: máy trạng thái bằng enum, đọc/ghi file nhị phân."
+            "en": "A console simulation in C++17. The driver logs in with a personal code and can set three safe-speed levels. An enum keeps track of the gear (P, R, N or D), and the program warns when the car goes too fast. Data is saved to a binary file.",
+            "vi": "Chương trình mô phỏng trên console, viết bằng C++17. Người lái đăng nhập bằng mã cá nhân và chỉnh được ba mức tốc độ an toàn. Số P/R/N/D chạy bằng máy trạng thái enum, có cảnh báo tốc độ. Dữ liệu lưu ở file nhị phân."
           },
           "tech": "C++17, OOP, enum state machine, binary file I/O",
           "tags": [
@@ -96,8 +96,8 @@
           "id": "infotainment",
           "name": "Vehicle Infotainment Settings",
           "desc": {
-            "en": "C++ app managing per-vehicle Display, Sound and General (language, time zone) settings: polymorphic setting modules, sorting with function pointers, lambdas and templates, and text-file persistence. What you can learn: templates, lambdas, function pointers.",
-            "vi": "Ứng dụng C++ quản lý cài đặt Hiển thị, Âm thanh, Chung (ngôn ngữ, múi giờ) cho từng xe: module đa hình, sắp xếp bằng con trỏ hàm, lambda, template, lưu file. Học được: template, lambda, con trỏ hàm."
+            "en": "Keeps display, sound and general settings (language, time zone) for each car and saves them to a text file. Good practice for polymorphism, templates, lambdas and function pointers.",
+            "vi": "Lưu cài đặt màn hình, âm thanh và cài đặt chung (ngôn ngữ, múi giờ) của từng xe vào file văn bản. Hợp để luyện đa hình, template, lambda và con trỏ hàm."
           },
           "tech": "C++17, Polymorphism, Templates, Lambdas, File I/O",
           "tags": [
@@ -109,8 +109,8 @@
           "id": "solar-tracker",
           "name": "Solar Tracking Monitoring & Control System",
           "desc": {
-            "en": "Microcontroller-based system that tracks the sun with servo motors and light-direction sensors, and logs IoT data to cloud tools. What you can learn: reading sensors, driving servos, logging data to the cloud.",
-            "vi": "Hệ thống vi điều khiển tự xoay pin mặt trời theo hướng sáng bằng servo và cảm biến, gửi dữ liệu IoT lên cloud. Học được: đọc cảm biến, điều khiển servo, ghi dữ liệu lên cloud."
+            "en": "A microcontroller reads the light sensors and turns the panel toward the sun with servos. Readings are also logged to the cloud.",
+            "vi": "Vi điều khiển đọc cảm biến ánh sáng rồi quay tấm pin về phía mặt trời bằng servo. Số liệu cũng được ghi lên cloud."
           },
           "tech": "Microcontroller, Servo, Sensors, IoT, Node-RED, Google Sheets",
           "tags": [
@@ -155,8 +155,8 @@
           "name": "Car Management App",
           "tech": "C++ OOP · FPT",
           "desc": {
-            "en": "Showroom app with a Vehicle hierarchy (BMW, Porsche, Vinfast)",
-            "vi": "Quản lý showroom với cây kế thừa Vehicle (BMW, Porsche, Vinfast)"
+            "en": "Showroom app with a Vehicle hierarchy (BMW, Porsche, VinFast)",
+            "vi": "Quản lý showroom với cây kế thừa Vehicle (BMW, Porsche, VinFast)"
           },
           "repo": "code/car-management.zip"
         },
@@ -174,7 +174,7 @@
           "tech": "C++ · FPT",
           "desc": {
             "en": "Date/time validation, 12h/24h display, UTC offset conversion",
-            "vi": "Kiểm tra ngày giờ, hiển thị 12h/24h, đổi múi giờ UTC"
+            "vi": "Kiểm tra ngày giờ, hiển thị 12h/24h, đổi giờ theo độ lệch UTC"
           },
           "repo": "code/date-time-utils.zip"
         },
@@ -246,7 +246,7 @@
           "tech": "SQL · FPT",
           "desc": {
             "en": "18 queries: aggregation, ranking, self-joins, subqueries",
-            "vi": "18 truy vấn: gom nhóm, xếp hạng, self-join, truy vấn con"
+            "vi": "18 truy vấn: tổng hợp, xếp hạng, self-join, truy vấn con"
           },
           "repo": "code/hr-database-queries.zip"
         },
@@ -335,32 +335,22 @@
         "items": [
           {
             "title": {
-              "en": "Self-learning & Adaptability",
-              "vi": "Tự học & Thích nghi"
+              "en": "Self-learning",
+              "vi": "Tự học"
             },
             "text": {
-              "en": "Learns through personal projects in embedded systems and IoT.",
-              "vi": "Tự học qua các dự án cá nhân về nhúng và IoT."
+              "en": "I learn embedded and IoT by building things.",
+              "vi": "Mình học nhúng và IoT bằng cách tự làm dự án."
             }
           },
           {
             "title": {
-              "en": "Problem-solving",
-              "vi": "Giải quyết vấn đề"
+              "en": "Debugging",
+              "vi": "Tìm lỗi"
             },
             "text": {
-              "en": "Debugs device communication and firmware in embedded projects.",
-              "vi": "Kiểm tra lỗi giao tiếp thiết bị và firmware trong các dự án nhúng."
-            }
-          },
-          {
-            "title": {
-              "en": "Clear Communication",
-              "vi": "Giao tiếp rõ ràng"
-            },
-            "text": {
-              "en": "Discusses technical work with colleagues and clients.",
-              "vi": "Trao đổi công việc kỹ thuật với đồng nghiệp và khách hàng."
+              "en": "I trace faults in firmware and in how devices talk to each other.",
+              "vi": "Mình lần lỗi trong firmware và trong giao tiếp giữa các thiết bị."
             }
           }
         ]
@@ -375,22 +365,22 @@
       "items": [
         {
           "label": {
-            "en": "Small things, made by hand",
-            "vi": "Những món đồ tự tay làm"
+            "en": "DIY electronics",
+            "vi": "Đồ điện tử tự làm"
           },
           "desc": {
-            "en": "I like finding out how a device works, then adding a small twist to make it more useful. A quick idea has a habit of turning into a few components and another look at the datasheet.",
-            "vi": "Hay tò mò xem một món đồ hoạt động ra sao, rồi thử làm nó hữu ích hơn một chút. Một ý tưởng nhỏ thường kéo theo vài linh kiện và thêm một lần đọc datasheet."
+            "en": "I like finding out how a device works, then changing something small to make it handier.",
+            "vi": "Mình thích tìm hiểu một món đồ chạy ra sao, rồi sửa một chút cho tiện dùng hơn."
           }
         },
         {
           "label": {
-            "en": "Music to my own taste",
-            "vi": "Âm nhạc theo gu riêng"
+            "en": "Making music",
+            "vi": "Làm nhạc"
           },
           "desc": {
-            "en": "I also love music. The DIY habit seems to follow me into the playlist: I use AI to make tracks in the genres I enjoy, then share them on Suno.",
-            "vi": "Mình còn thích âm nhạc. Và có vẻ thói quen DIY không chịu dừng ở mấy món đồ: đến nhạc cũng muốn tự làm theo gu riêng, với AI hỗ trợ. Những thử nghiệm ấy có trên Suno."
+            "en": "I use AI to make tracks in the genres I listen to and put them on Suno.",
+            "vi": "Mình dùng AI làm nhạc theo mấy thể loại hay nghe rồi đăng lên Suno."
           },
           "links": [
             {
@@ -604,8 +594,8 @@
         "vi": "Góc DIY nho nhỏ"
       },
       "subtitle": {
-        "en": "A few small things I build for fun: browser tools for tinkering with ESP32, ARM boards and BLE gadgets.",
-        "vi": "Một vài thú vui nho nhỏ của tôi trong DIY: công cụ chạy trên trình duyệt để vọc ESP32, kit ARM và thiết bị BLE."
+        "en": "Browser tools I made for playing with ESP32, ARM boards and BLE devices.",
+        "vi": "Mấy công cụ mình làm để vọc ESP32, kit ARM và thiết bị BLE ngay trên trình duyệt."
       },
       "page": "tools.html",
       "items": [

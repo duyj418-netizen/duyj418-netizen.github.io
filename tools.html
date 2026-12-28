@@ -11,7 +11,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Chakra+Petch:wght@600;700&family=Tiny5&family=VT323&display=swap"
     />
-    <link rel="stylesheet" href="./CV_master_css/tools-lab.css?v=202612280809" />
+    <link rel="stylesheet" href="./CV_master_css/tools-lab.css?v=202612280815" />
   </head>
   <body data-tool="dns">
     <!-- Per-theme animated backgrounds (only the active one is visible) -->
@@ -41,8 +41,8 @@
           <span class="sprite" data-sprite="raccoon"></span>
           <span class="sprite" data-sprite="bunny"></span>
         </div>
-        <h1 data-i18n="lab_title">Duy's little DIY lab</h1>
-        <p data-i18n="lab_lead">Four small tools I made for tinkering with chips and gadgets. Pick one, every room has its own look and a little helper who explains things.</p>
+        <h1 data-i18n="lab_title">DIY lab</h1>
+        <p data-i18n="lab_lead">Four tools I made for playing with chips and gadgets. Pick a room and its helper will show you how it works.</p>
       </section>
 
       <nav class="lab-tabs" id="tool-tabs" role="tablist">
@@ -70,11 +70,11 @@
           <span class="sprite sprite-buddy" data-sprite="cat"></span>
           <div class="bubble">
             <p class="bubble-name" data-i18n="buddy_dns_name">Gatekeeper Cat</p>
-            <p data-i18n="buddy_dns">Every time you open a website, your phone asks "where is this ad server?". I keep a blacklist. Bad name? I answer "nowhere" (0.0.0.0) and the ad never loads. Good name? I let it through. Faster pages, less tracking!</p>
+            <p data-i18n="buddy_dns">When a page wants to load an ad, your phone asks "where is this ad server?". I keep a blocklist. If the name is on it, I answer "nowhere" (0.0.0.0) and the ad never loads. Any other name goes through.</p>
           </div>
         </div>
         <ol class="howto">
-          <li data-i18n="dns_how1">Load a blacklist (the AdGuard one has ~200,000 names)</li>
+          <li data-i18n="dns_how1">Load a blocklist (the AdGuard one has ~200,000 names)</li>
           <li data-i18n="dns_how2">Type some website names and press Resolve</li>
           <li data-i18n="dns_how3">Export a tiny file the ESP32 can read</li>
         </ol>
@@ -143,7 +143,7 @@ github.com</textarea>
           <span class="sprite sprite-buddy" data-sprite="frog"></span>
           <div class="bubble">
             <p class="bubble-name" data-i18n="buddy_srec_name">Card-Checker Frog</p>
-            <p data-i18n="buddy_srec">A firmware file is a deck of cards. Each card says "put these bytes at this address" plus a tiny checksum. I read every card: correct = ACK, you get a coin. Broken = NACK, you lose a heart. A real bootloader does exactly this before it writes the chip.</p>
+            <p data-i18n="buddy_srec">A firmware file is a deck of cards. Each card says "put these bytes at this address" plus a tiny checksum. I read every card: correct = ACK, you get a coin. Broken = NACK, you lose a heart. My S32K144 bootloader checks every line the same way.</p>
           </div>
         </div>
         <ol class="howto">
@@ -197,12 +197,12 @@ github.com</textarea>
           <span class="sprite sprite-buddy" data-sprite="raccoon"></span>
           <div class="bubble">
             <p class="bubble-name" data-i18n="buddy_serial_name">Raccoon the Hacker</p>
-            <p data-i18n="buddy_serial">UART is a two-wire chat line between your computer and a microcontroller. Plug the board in with USB, pick the same speed (baud) as the chip, and I'll show you everything it says. You can talk back too.</p>
+            <p data-i18n="buddy_serial">UART sends data over two signal wires, TX and RX (two boards also need a shared ground). Plug the board in with USB, pick the same speed (baud) as the chip, and I'll show you everything it says. You can talk back too.</p>
           </div>
         </div>
         <ol class="howto">
           <li data-i18n="serial_how1">Plug in an ESP32 / Arduino / USB-serial board</li>
-          <li data-i18n="serial_how2">Pick the baud (115200 for most ESP32) and Connect</li>
+          <li data-i18n="serial_how2">Pick your firmware's baud rate (often 115200 on ESP32) and Connect</li>
           <li data-i18n="serial_how3">Type a command and press Enter</li>
         </ol>
 
@@ -292,8 +292,8 @@ github.com</textarea>
     </footer>
 
     <script>window.__TOOLS_BACK__ = "index.html";</script>
-    <script src="CV_master_js/i18n.js?v=202612280809"></script>
-    <script src="CV_master_js/tools-fx.js?v=202612280809"></script>
-    <script src="CV_master_js/tools.js?v=202612280809"></script>
+    <script src="CV_master_js/i18n.js?v=202612280815"></script>
+    <script src="CV_master_js/tools-fx.js?v=202612280815"></script>
+    <script src="CV_master_js/tools.js?v=202612280815"></script>
   </body>
 </html>
