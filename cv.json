@@ -177,6 +177,87 @@
             "vi": "Kiểm tra ngày giờ, hiển thị 12h/24h, đổi múi giờ UTC"
           },
           "repo": "code/date-time-utils.zip"
+        },
+        {
+          "name": "Automotive Vehicle Profile & Telemetry Management",
+          "tech": "Java · Spring Boot",
+          "desc": {
+            "en": "Vehicle profile and telemetry REST API with JPA and unit tests",
+            "vi": "REST API quản lý hồ sơ xe và telemetry, có JPA và unit test"
+          },
+          "repo": "code/vehicle-telemetry.zip"
+        },
+        {
+          "name": "News Reader Web App",
+          "tech": "HTML · CSS · JS · FPT",
+          "desc": {
+            "en": "Login, news by category, search and to-do list (needs your own NewsAPI key)",
+            "vi": "Đăng nhập, tin theo chủ đề, tìm kiếm, danh sách việc (cần NewsAPI key riêng)"
+          },
+          "repo": "code/news-reader.zip"
+        },
+        {
+          "name": "Smart Vehicle Telemetry & Notification Pipeline",
+          "tech": "Java · Kafka · Redis",
+          "desc": {
+            "en": "Telemetry stream processing with Kafka, Redis cache and Docker Compose",
+            "vi": "Xử lý luồng telemetry bằng Kafka, cache Redis, Docker Compose"
+          },
+          "repo": "code/telemetry-pipeline.zip"
+        },
+        {
+          "name": "Pet Shop Manager",
+          "tech": "HTML · CSS · JS · FPT",
+          "desc": {
+            "en": "Pet records CRUD, breeds, search, JSON import/export",
+            "vi": "Quản lý thú cưng: CRUD, giống, tìm kiếm, xuất/nhập JSON"
+          },
+          "repo": "code/pet-shop-manager.zip"
+        },
+        {
+          "name": "Pet Management",
+          "tech": "HTML · CSS · JS · FPT",
+          "desc": {
+            "en": "Form validation, data table, healthy-pet filter",
+            "vi": "Kiểm tra form, bảng dữ liệu, lọc thú cưng khoẻ"
+          },
+          "repo": "code/pet-management.zip"
+        },
+        {
+          "name": "Sales Database Design",
+          "tech": "MySQL · ERD · FPT",
+          "desc": {
+            "en": "Retail sales schema designed from an ERD and normalized",
+            "vi": "CSDL bán hàng thiết kế từ ERD và chuẩn hóa"
+          },
+          "repo": "code/sales-database.zip"
+        },
+        {
+          "name": "Mini Social Network DB",
+          "tech": "MySQL · FPT",
+          "desc": {
+            "en": "ERD, schema, stored procedures, function, trigger and indexes",
+            "vi": "ERD, lược đồ, thủ tục, function, trigger và index"
+          },
+          "repo": "code/mini-social-network-db.zip"
+        },
+        {
+          "name": "HR Database Queries",
+          "tech": "SQL · FPT",
+          "desc": {
+            "en": "18 queries: aggregation, ranking, self-joins, subqueries",
+            "vi": "18 truy vấn: gom nhóm, xếp hạng, self-join, truy vấn con"
+          },
+          "repo": "code/hr-database-queries.zip"
+        },
+        {
+          "name": "Digital Wallet",
+          "tech": "Java",
+          "desc": {
+            "en": "Console e-wallet: accounts, transfers, transaction history",
+            "vi": "Ví điện tử console: tài khoản, chuyển tiền, lịch sử giao dịch"
+          },
+          "repo": "code/digital-wallet.zip"
         }
       ]
     },
@@ -462,6 +543,66 @@
               "thumbnail": "profile/cert-previews/datacamp-understanding-chatgpt-thumb.jpg",
               "pages": [
                 "profile/cert-previews/datacamp-understanding-chatgpt-1.jpg"
+              ],
+              "masked": true
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Project management & software process",
+            "vi": "Quản lý dự án & Quy trình phần mềm"
+          },
+          "items": [
+            {
+              "name": "Agile Software Development: Scrum for Developers",
+              "desc": {
+                "en": "LinkedIn Learning — Oct 2025",
+                "vi": "LinkedIn Learning — 10/2025"
+              },
+              "id": "linkedin-scrum-for-developers",
+              "thumbnail": "profile/cert-previews/linkedin-scrum-for-developers-thumb.jpg",
+              "pages": [
+                "profile/cert-previews/linkedin-scrum-for-developers-1.jpg"
+              ],
+              "masked": true
+            },
+            {
+              "name": "Agile Teams in the Age of AI",
+              "desc": {
+                "en": "LinkedIn Learning — Oct 2025",
+                "vi": "LinkedIn Learning — 10/2025"
+              },
+              "id": "linkedin-agile-teams-age-of-ai",
+              "thumbnail": "profile/cert-previews/linkedin-agile-teams-age-of-ai-thumb.jpg",
+              "pages": [
+                "profile/cert-previews/linkedin-agile-teams-age-of-ai-1.jpg"
+              ],
+              "masked": true
+            },
+            {
+              "name": "DevOps Foundations",
+              "desc": {
+                "en": "LinkedIn Learning — Oct 2025",
+                "vi": "LinkedIn Learning — 10/2025"
+              },
+              "id": "linkedin-devops-foundations",
+              "thumbnail": "profile/cert-previews/linkedin-devops-foundations-thumb.jpg",
+              "pages": [
+                "profile/cert-previews/linkedin-devops-foundations-1.jpg"
+              ],
+              "masked": true
+            },
+            {
+              "name": "8 Git Commands You Should Know",
+              "desc": {
+                "en": "LinkedIn Learning — Oct 2025",
+                "vi": "LinkedIn Learning — 10/2025"
+              },
+              "id": "linkedin-git-commands",
+              "thumbnail": "profile/cert-previews/linkedin-git-commands-thumb.jpg",
+              "pages": [
+                "profile/cert-previews/linkedin-git-commands-1.jpg"
               ],
               "masked": true
             }
