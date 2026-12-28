@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Duy's DIY Lab: playful browser tools for ESP32, ARM Cortex-M and Bluetooth LE gadgets." />
+    <title>DIY Lab · Duy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Chakra+Petch:wght@600;700&family=Tiny5&family=VT323&display=swap"
+    />
+    <link rel="stylesheet" href="./CV_master_css/tools-lab.css?v=202612280803" />
+  </head>
+  <body data-tool="dns">
+    <!-- Per-theme animated backgrounds (only the active one is visible) -->
+    <div class="fx fx-neon" aria-hidden="true"><div class="neon-sun"></div><div class="neon-grid"></div></div>
+    <div class="fx fx-pixel" aria-hidden="true"><div class="pixel-stars"></div><div class="pixel-hills"></div></div>
+    <canvas class="fx fx-hacker" id="matrix-rain" aria-hidden="true"></canvas>
+    <div class="fx fx-candy" aria-hidden="true"><div class="candy-bubbles" id="candy-bubbles"></div></div>
+    <div class="crt" aria-hidden="true"></div>
+
+    <header class="lab-top">
+      <a href="index.html" class="lab-brand" id="tools-brand">
+        <span class="sprite sprite-mini" data-sprite="cat"></span>
+        <span><b>DIY</b> Lab</span>
+      </a>
+      <a href="#" class="lab-back" id="back-to-cv" data-i18n="back_cv">Back</a>
+      <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="en" type="button">EN</button>
+        <button class="lang-btn" data-lang="vi" type="button">VI</button>
+      </div>
+    </header>
+
+    <main class="lab-main">
+      <section class="lab-intro">
+        <div class="parade" aria-hidden="true">
+          <span class="sprite" data-sprite="cat"></span>
+          <span class="sprite" data-sprite="frog"></span>
+          <span class="sprite" data-sprite="raccoon"></span>
+          <span class="sprite" data-sprite="bunny"></span>
+        </div>
+        <h1 data-i18n="lab_title">Duy's little DIY lab</h1>
+        <p data-i18n="lab_lead">Four small tools I made for tinkering with chips and gadgets. Pick one, every room has its own look and a little helper who explains things.</p>
+      </section>
+
+      <nav class="lab-tabs" id="tool-tabs" role="tablist">
+        <a href="#dns" role="tab" data-tool="dns" class="tab-neon">
+          <span class="sprite sprite-tab" data-sprite="cat"></span>
+          <span class="tab-name" data-i18n="tab_dns">DNS Sinkhole</span>
+        </a>
+        <a href="#srec" role="tab" data-tool="srec" class="tab-pixel">
+          <span class="sprite sprite-tab" data-sprite="frog"></span>
+          <span class="tab-name" data-i18n="tab_srec">S-Record</span>
+        </a>
+        <a href="#serial" role="tab" data-tool="serial" class="tab-hacker">
+          <span class="sprite sprite-tab" data-sprite="raccoon"></span>
+          <span class="tab-name" data-i18n="tab_serial">Serial</span>
+        </a>
+        <a href="#ble" role="tab" data-tool="ble" class="tab-candy">
+          <span class="sprite sprite-tab" data-sprite="bunny"></span>
+          <span class="tab-name" data-i18n="tab_ble">BLE GATT</span>
+        </a>
+      </nav>
+
+      <!-- ================= DNS SINKHOLE LAB (neon) ================= -->
+      <section class="tool-panel" id="tool-dns" role="tabpanel" hidden>
+        <div class="buddy">
+          <span class="sprite sprite-buddy" data-sprite="cat"></span>
+          <div class="bubble">
+            <p class="bubble-name" data-i18n="buddy_dns_name">Gatekeeper Cat</p>
+            <p data-i18n="buddy_dns">Every time you open a website, your phone asks "where is this ad server?". I keep a blacklist. Bad name? I answer "nowhere" (0.0.0.0) and the ad never loads. Good name? I let it through. Faster pages, less tracking!</p>
+          </div>
+        </div>
+        <ol class="howto">
+          <li data-i18n="dns_how1">Load a blacklist (the AdGuard one has ~200,000 names)</li>
+          <li data-i18n="dns_how2">Type some website names and press Resolve</li>
+          <li data-i18n="dns_how3">Export a tiny file the ESP32 can read</li>
+        </ol>
+
+        <header class="tool-head">
+          <h2 data-i18n="dns_title">ESP32-S3 DNS Sinkhole Lab</h2>
+          <div class="neon-counter"><span id="dns-blocked-count">0</span> <small data-i18n="dns_blocked_label">ads blocked</small></div>
+        </header>
+
+        <div class="tool-flow" aria-hidden="true">
+          <span class="flow-chip ghost">📱</span><span class="flow-arrow">DNS?</span><span class="flow-chip">ESP32-S3</span>
+          <span class="flow-arrow bad">✖ 0.0.0.0</span><span class="flow-arrow good">✔ 1.1.1.1</span>
+        </div>
+
+        <div class="tool-grid">
+          <div class="tool-card">
+            <h3 data-i18n="dns_step1">1 · Blocklist</h3>
+            <div class="tool-row">
+              <button class="tool-btn" id="dns-load-adguard" type="button" data-i18n="dns_load_adguard">Load AdGuard DNS filter</button>
+              <button class="tool-btn ghost" id="dns-load-sample" type="button" data-i18n="dns_load_sample">Small sample</button>
+              <label class="tool-btn ghost file-btn"><span data-i18n="dns_load_file">Open .txt / hosts</span><input type="file" id="dns-file" accept=".txt,.hosts,text/plain" /></label>
+            </div>
+            <p class="tool-status" id="dns-status" data-i18n="dns_status_empty">No list loaded.</p>
+            <dl class="stat-grid" id="dns-stats"></dl>
+          </div>
+
+          <div class="tool-card">
+            <h3 data-i18n="dns_step2">2 · Test domains</h3>
+            <textarea id="dns-query" rows="6" spellcheck="false">doubleclick.net
+pagead2.googlesyndication.com
+www.google-analytics.com
+connect.facebook.net
+vnexpress.net
+github.com</textarea>
+            <div class="tool-row">
+              <button class="tool-btn" id="dns-test" type="button" data-i18n="dns_test">Resolve</button>
+              <button class="tool-btn ghost" id="dns-browse" type="button" data-i18n="dns_browse">Simulate a news page load</button>
+            </div>
+            <p class="tool-status" id="dns-summary"></p>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="table-wrap">
+            <table class="tool-table" id="dns-results">
+              <thead><tr><th data-i18n="col_domain">Domain</th><th data-i18n="col_verdict">Answer</th><th data-i18n="col_rule">Matched rule</th><th>FNV-1a</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <h3 data-i18n="dns_step3">3 · Firmware export</h3>
+          <p class="tool-note" data-i18n="dns_export_note">Exact-domain rules become a sorted array of 32-bit FNV-1a hashes.</p>
+          <div class="tool-row">
+            <button class="tool-btn" id="dns-export-bin" type="button" disabled data-i18n="dns_export_bin">Download blocklist.bin</button>
+            <button class="tool-btn ghost" id="dns-export-h" type="button" data-i18n="dns_export_c">Copy C lookup code</button>
+          </div>
+          <pre class="code-block" id="dns-code"></pre>
+        </div>
+      </section>
+
+      <!-- ================= S-RECORD INSPECTOR (pixel game) ================= -->
+      <section class="tool-panel" id="tool-srec" role="tabpanel" hidden>
+        <div class="buddy">
+          <span class="sprite sprite-buddy" data-sprite="frog"></span>
+          <div class="bubble">
+            <p class="bubble-name" data-i18n="buddy_srec_name">Card-Checker Frog</p>
+            <p data-i18n="buddy_srec">A firmware file is a deck of cards. Each card says "put these bytes at this address" plus a tiny checksum. I read every card: correct = ACK, you get a coin. Broken = NACK, you lose a heart. A real bootloader does exactly this before it writes the chip.</p>
+          </div>
+        </div>
+        <ol class="howto">
+          <li data-i18n="srec_how1">Open a .srec / .s19 file, or press Load sample</li>
+          <li data-i18n="srec_how2">Press Check and watch coins and hearts</li>
+          <li data-i18n="srec_how3">Red lines show what a bootloader would refuse</li>
+        </ol>
+
+        <header class="tool-head">
+          <h2 data-i18n="srec_title">S-Record Inspector &amp; Bootloader Replay</h2>
+          <div class="hud" id="srec-hud" aria-live="polite">
+            <span class="hud-hearts" id="srec-hearts">♥♥♥</span>
+            <span class="hud-coins">🪙 × <b id="srec-coins">0</b></span>
+          </div>
+        </header>
+        <div class="tool-grid">
+          <div class="tool-card">
+            <div class="tool-row">
+              <label class="tool-btn file-btn"><span data-i18n="srec_open">Open .srec / .s19 / .mot</span><input type="file" id="srec-file" accept=".srec,.s19,.s28,.s37,.mot,.txt" /></label>
+              <button class="tool-btn ghost" id="srec-sample" type="button" data-i18n="srec_sample">Load sample</button>
+              <button class="tool-btn ghost" id="srec-run" type="button" data-i18n="srec_run">Check</button>
+            </div>
+            <textarea id="srec-input" rows="10" spellcheck="false" placeholder="S0..."></textarea>
+            <div class="tool-row compact">
+              <label><span data-i18n="srec_flash_base">Flash base</span> <input id="srec-base" value="0x00000000" size="12" /></label>
+              <label><span data-i18n="srec_flash_size">Flash size</span> <input id="srec-size" value="0x00080000" size="12" /></label>
+              <label><span data-i18n="srec_app_base">App start</span> <input id="srec-app" value="auto" size="12" /></label>
+            </div>
+          </div>
+          <div class="tool-card">
+            <h3 data-i18n="srec_summary">Summary</h3>
+            <dl class="stat-grid" id="srec-stats"></dl>
+            <div class="mem-map" id="srec-map" aria-label="Memory map"></div>
+            <ul class="seg-list" id="srec-segs"></ul>
+          </div>
+        </div>
+        <div class="tool-card">
+          <h3 data-i18n="srec_replay">Bootloader replay (ACK / NACK per line)</h3>
+          <div class="table-wrap tall">
+            <table class="tool-table mono" id="srec-table">
+              <thead><tr><th>#</th><th data-i18n="col_type">Type</th><th data-i18n="col_addr">Address</th><th data-i18n="col_len">Data</th><th data-i18n="col_reply">Reply</th><th data-i18n="col_note">Note</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= WEB SERIAL CONSOLE (hacker) ================= -->
+      <section class="tool-panel" id="tool-serial" role="tabpanel" hidden>
+        <div class="buddy">
+          <span class="sprite sprite-buddy" data-sprite="raccoon"></span>
+          <div class="bubble">
+            <p class="bubble-name" data-i18n="buddy_serial_name">Raccoon the Hacker</p>
+            <p data-i18n="buddy_serial">UART is a two-wire chat line between your computer and a microcontroller. Plug the board in with USB, pick the same speed (baud) as the chip, and I'll show you everything it says. You can talk back too.</p>
+          </div>
+        </div>
+        <ol class="howto">
+          <li data-i18n="serial_how1">Plug in an ESP32 / Arduino / USB-serial board</li>
+          <li data-i18n="serial_how2">Pick the baud (115200 for most ESP32) and Connect</li>
+          <li data-i18n="serial_how3">Type a command and press Enter</li>
+        </ol>
+
+        <header class="tool-head">
+          <h2 class="glitch" data-i18n="serial_title">Web Serial Console</h2>
+        </header>
+        <p class="tool-warning" id="serial-unsupported" hidden data-i18n="serial_unsupported">Web Serial is not available here. Use Chrome or Edge on a desktop.</p>
+        <div class="tool-card">
+          <div class="tool-row compact">
+            <label><span data-i18n="serial_baud">Baud</span>
+              <select id="serial-baud">
+                <option>9600</option><option>19200</option><option>38400</option><option>57600</option>
+                <option selected>115200</option><option>230400</option><option>460800</option><option>921600</option>
+              </select>
+            </label>
+            <button class="tool-btn" id="serial-connect" type="button" data-i18n="serial_connect">Connect</button>
+            <button class="tool-btn ghost" id="serial-reset" type="button" disabled data-i18n="serial_reset">Reset (RTS)</button>
+            <label class="check"><input type="checkbox" id="serial-hex" /> <span data-i18n="serial_hexview">Hex view</span></label>
+            <label class="check"><input type="checkbox" id="serial-ts" checked /> <span data-i18n="serial_ts">Timestamps</span></label>
+            <button class="tool-btn ghost" id="serial-clear" type="button" data-i18n="serial_clear">Clear</button>
+            <button class="tool-btn ghost" id="serial-save" type="button" data-i18n="serial_save">Save log</button>
+          </div>
+          <pre class="term" id="serial-out" aria-live="polite"></pre>
+          <div class="tool-row compact">
+            <span class="prompt">root@diy-lab:~$</span>
+            <input id="serial-input" class="grow" placeholder="AT / help / 55 AA 01 (hex)" />
+            <select id="serial-eol" aria-label="Line ending">
+              <option value="">No EOL</option><option value="\n" selected>LF</option><option value="\r">CR</option><option value="\r\n">CRLF</option>
+            </select>
+            <label class="check"><input type="checkbox" id="serial-sendhex" /> <span data-i18n="serial_sendhex">Send as hex</span></label>
+            <button class="tool-btn" id="serial-send" type="button" disabled data-i18n="serial_send">Send</button>
+          </div>
+          <div class="tool-row compact">
+            <label class="tool-btn ghost file-btn"><span data-i18n="serial_stream">Stream file line by line</span><input type="file" id="serial-file" /></label>
+            <label><span data-i18n="serial_delay">Delay per line (ms)</span> <input id="serial-delay" type="number" value="20" min="0" max="2000" /></label>
+            <span class="tool-status" id="serial-status"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= BLE GATT EXPLORER (candy) ================= -->
+      <section class="tool-panel" id="tool-ble" role="tabpanel" hidden>
+        <div class="buddy">
+          <span class="sprite sprite-buddy" data-sprite="bunny"></span>
+          <div class="bubble">
+            <p class="bubble-name" data-i18n="buddy_ble_name">Antenna Bunny</p>
+            <p data-i18n="buddy_ble">A Bluetooth gadget is like a cupboard. Each drawer is a "service" (battery, heart rate…), and inside are little boxes called "characteristics" you can read, write or listen to. I open the drawers so you can peek inside!</p>
+          </div>
+        </div>
+        <ol class="howto">
+          <li data-i18n="ble_how1">Turn on Bluetooth and press Scan &amp; connect</li>
+          <li data-i18n="ble_how2">Pick your gadget (watch, sensor, smart bulb…)</li>
+          <li data-i18n="ble_how3">Open a drawer and press Read or Notify</li>
+        </ol>
+
+        <header class="tool-head">
+          <h2 data-i18n="ble_title">BLE GATT Explorer</h2>
+        </header>
+        <p class="tool-warning" id="ble-unsupported" hidden data-i18n="ble_unsupported">Web Bluetooth is not available here. Use Chrome or Edge.</p>
+        <div class="tool-card">
+          <div class="tool-row compact">
+            <input id="ble-services" class="grow" placeholder="Extra service UUIDs, comma separated (e.g. 0000fee0-0000-1000-8000-00805f9b34fb)" />
+            <input id="ble-prefix" size="14" placeholder="Name prefix" />
+            <button class="tool-btn" id="ble-scan" type="button" data-i18n="ble_scan">Scan &amp; connect</button>
+            <button class="tool-btn ghost" id="ble-disconnect" type="button" disabled data-i18n="ble_disconnect">Disconnect</button>
+          </div>
+          <p class="tool-note" data-i18n="ble_note">Browsers only expose services you list before connecting.</p>
+          <p class="tool-status" id="ble-status"></p>
+        </div>
+        <div class="tool-grid">
+          <div class="tool-card">
+            <h3 data-i18n="ble_tree">Services</h3>
+            <div id="ble-tree" class="ble-tree"></div>
+          </div>
+          <div class="tool-card">
+            <h3 data-i18n="ble_log">Log</h3>
+            <pre class="term short" id="ble-log"></pre>
+          </div>
+        </div>
+      </section>
+
+      <p class="lab-privacy" data-i18n="tools_lead">Everything runs in your browser. Nothing is uploaded.</p>
+    </main>
+
+    <footer class="lab-foot">
+      <p data-i18n="footer_copy">© Duy</p>
+    </footer>
+
+    <script>window.__TOOLS_BACK__ = "index.html";</script>
+    <script src="CV_master_js/i18n.js?v=202612280803"></script>
+    <script src="CV_master_js/tools-fx.js?v=202612280803"></script>
+    <script src="CV_master_js/tools.js?v=202612280803"></script>
+  </body>
+</html>

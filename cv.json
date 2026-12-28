@@ -1,0 +1,535 @@
+{
+  "id": "embedded",
+  "meta": {
+    "name": "Duy",
+    "role": {
+      "en": "Embedded, IoT and ADAS projects",
+      "vi": "Dự án Nhúng, IoT và ADAS"
+    },
+    "accent": "#314656",
+    "tags": [
+      "Embedded C/C++",
+      "ARM Cortex-M",
+      "ESP32",
+      "IoT",
+      "UART Bootloader",
+      "ADAS"
+    ]
+  },
+  "contact": {},
+  "sections": {
+    "about": {
+      "enabled": true,
+      "title": {
+        "en": "About",
+        "vi": "Giới thiệu"
+      },
+      "text": {
+        "en": "Projects I have built in C++, embedded firmware, IoT and ADAS, shared as a reference for learning. Each download has a README.",
+        "vi": "Các dự án C++, firmware nhúng, IoT và ADAS mình đã làm, chia sẻ để bạn tham khảo và học theo. Mỗi file tải về đều có README."
+      }
+    },
+    "projects": {
+      "enabled": true,
+      "title": {
+        "en": "Projects",
+        "vi": "Dự án"
+      },
+      "subtitle": {
+        "en": "Embedded firmware, ADAS / AI and C++. The C++ projects were built at FPT with a mentor.",
+        "vi": "Firmware nhúng, ADAS / AI và C++. Các dự án C++ làm tại FPT cùng mentor."
+      },
+      "items": [
+        {
+          "id": "s32k-bootloader",
+          "name": "UART Bootloader for NXP S32K144",
+          "desc": {
+            "en": "Bare-metal bootloader in C for the S32K144 EVB (ARM Cortex-M4): receives firmware as S-record lines over interrupt-driven LPUART, verifies each record checksum, stages the image in a separate flash region and only then copies it over the application, sets a valid flag and jumps to the app via VTOR/MSP. Includes a host protocol with ACK/NACK, heartbeat and timeout. What you can learn: UART interrupts, flash programming, memory layout, jumping to the application.",
+            "vi": "Bootloader bare-metal viết bằng C cho kit S32K144 EVB (ARM Cortex-M4): nhận firmware dạng S-record qua LPUART dùng ngắt, kiểm tra checksum từng dòng, ghi vào vùng flash tạm rồi mới chép đè ứng dụng, đặt cờ hợp lệ và nhảy sang ứng dụng qua VTOR/MSP. Có giao thức với máy tính gồm ACK/NACK, heartbeat và timeout. Học được: ngắt UART, ghi flash, bố cục bộ nhớ, chuyển sang ứng dụng."
+          },
+          "tech": "C, ARM Cortex-M4, S32K144, LPUART interrupts, FTFC flash, LPIT, S-record",
+          "tags": [
+            "FPT"
+          ],
+          "repo": "code/s32k144-bootloader.zip"
+        },
+        {
+          "id": "adas",
+          "name": "ADAS: Camera-Based Vehicle Control",
+          "tags": [
+            "ADAS",
+            "AI / RL"
+          ],
+          "desc": {
+            "en": "MentorPi A1 robot car: the camera signal is sent to a laptop for image processing, and the car is trained to avoid obstacles and keep its lane. What you can learn: the path from camera to image processing, decision and vehicle control.",
+            "vi": "Xe robot MentorPi A1: tín hiệu camera truyền sang laptop để xử lý ảnh, huấn luyện xe tránh vật cản và bám làn. Học được: luồng từ camera tới xử lý ảnh, ra quyết định và điều khiển xe."
+          },
+          "tech": "MentorPi A1, Image processing, Machine learning, Reinforcement learning"
+        },
+        {
+          "id": "music-player",
+          "name": "C++ Music Player (MVC)",
+          "desc": {
+            "en": "Console music player in C++17 with an MVC structure: playback queue, back/forward history, shuffle without repeats, indexed search by ID/title/artist/album and a BFS smart playlist — each feature built on the STL container that fits its access pattern. CMake build. What you can learn: MVC, choosing the right STL container, BFS.",
+            "vi": "Trình phát nhạc console C++17 theo mô hình MVC: hàng đợi phát, lịch sử trước/sau, trộn bài không lặp, tìm kiếm bằng chỉ mục theo ID/tên/nghệ sĩ/album và playlist thông minh bằng BFS — mỗi chức năng dùng container STL phù hợp. Build bằng CMake. Học được: mô hình MVC, chọn đúng container STL, BFS."
+          },
+          "tech": "C++17, STL (list, unordered_map, map, set, stack, queue), CMake, MVC",
+          "tags": [
+            "FPT"
+          ],
+          "repo": "code/music-player.zip"
+        },
+        {
+          "id": "driving-assistant",
+          "name": "Driving Assistant Simulation",
+          "desc": {
+            "en": "C++17 console simulation of car driving-assistant logic: driver login by personal code, three configurable safe-speed levels, a P/R/N/D gear state machine with speed warnings, and binary-file persistence. What you can learn: enum state machines, binary file I/O.",
+            "vi": "Mô phỏng logic hỗ trợ lái xe bằng C++17: đăng nhập mã số cá nhân, 3 mức tốc độ an toàn, máy trạng thái cần số P/R/N/D kèm cảnh báo tốc độ, lưu dữ liệu file nhị phân. Học được: máy trạng thái bằng enum, đọc/ghi file nhị phân."
+          },
+          "tech": "C++17, OOP, enum state machine, binary file I/O",
+          "tags": [
+            "FPT"
+          ],
+          "repo": "code/driving-assistant.zip"
+        },
+        {
+          "id": "infotainment",
+          "name": "Vehicle Infotainment Settings",
+          "desc": {
+            "en": "C++ app managing per-vehicle Display, Sound and General (language, time zone) settings: polymorphic setting modules, sorting with function pointers, lambdas and templates, and text-file persistence. What you can learn: templates, lambdas, function pointers.",
+            "vi": "Ứng dụng C++ quản lý cài đặt Hiển thị, Âm thanh, Chung (ngôn ngữ, múi giờ) cho từng xe: module đa hình, sắp xếp bằng con trỏ hàm, lambda, template, lưu file. Học được: template, lambda, con trỏ hàm."
+          },
+          "tech": "C++17, Polymorphism, Templates, Lambdas, File I/O",
+          "tags": [
+            "FPT"
+          ],
+          "repo": "code/vehicle-infotainment.zip"
+        },
+        {
+          "id": "solar-tracker",
+          "name": "Solar Tracking Monitoring & Control System",
+          "desc": {
+            "en": "Microcontroller-based system that tracks the sun with servo motors and light-direction sensors, and logs IoT data to cloud tools. What you can learn: reading sensors, driving servos, logging data to the cloud.",
+            "vi": "Hệ thống vi điều khiển tự xoay pin mặt trời theo hướng sáng bằng servo và cảm biến, gửi dữ liệu IoT lên cloud. Học được: đọc cảm biến, điều khiển servo, ghi dữ liệu lên cloud."
+          },
+          "tech": "Microcontroller, Servo, Sensors, IoT, Node-RED, Google Sheets",
+          "tags": [
+            "IoT"
+          ]
+        }
+      ]
+    },
+    "otherProjects": {
+      "enabled": true,
+      "title": {
+        "en": "More projects",
+        "vi": "Dự án khác"
+      },
+      "items": [
+        {
+          "name": "Wastewater Treatment PLC/SCADA Simulation",
+          "tech": "TIA Portal · PLC/SCADA",
+          "desc": {
+            "en": "Wastewater plant simulation: PLC logic, SCADA screens, alarms",
+            "vi": "Mô phỏng xử lý nước thải: logic PLC, SCADA, cảnh báo"
+          }
+        },
+        {
+          "name": "Flyback Converter Design & Simulation",
+          "tech": "MATLAB/Simulink",
+          "desc": {
+            "en": "Thesis: flyback converter design and simulation",
+            "vi": "Đồ án: thiết kế và mô phỏng mạch flyback"
+          }
+        },
+        {
+          "name": "Automated IoT Smart Data System",
+          "tech": "Java · Spring Boot",
+          "desc": {
+            "en": "IoT sensor backend: validate and store readings",
+            "vi": "Backend IoT: kiểm tra và lưu dữ liệu cảm biến"
+          },
+          "repo": "code/iot-smart-data.zip"
+        },
+        {
+          "name": "Car Management App",
+          "tech": "C++ OOP · FPT",
+          "desc": {
+            "en": "Showroom app with a Vehicle hierarchy (BMW, Porsche, Vinfast)",
+            "vi": "Quản lý showroom với cây kế thừa Vehicle (BMW, Porsche, Vinfast)"
+          },
+          "repo": "code/car-management.zip"
+        },
+        {
+          "name": "Transport Manager",
+          "tech": "C++ · FPT",
+          "desc": {
+            "en": "Bus, truck and taxi fares, revenue and cost",
+            "vi": "Tính cước, doanh thu, chi phí xe buýt, xe tải, taxi"
+          },
+          "repo": "code/transport-manager.zip"
+        },
+        {
+          "name": "DateTimeUtils",
+          "tech": "C++ · FPT",
+          "desc": {
+            "en": "Date/time validation, 12h/24h display, UTC offset conversion",
+            "vi": "Kiểm tra ngày giờ, hiển thị 12h/24h, đổi múi giờ UTC"
+          },
+          "repo": "code/date-time-utils.zip"
+        }
+      ]
+    },
+    "experience": {
+      "enabled": true,
+      "title": {
+        "en": "Experience",
+        "vi": "Kinh nghiệm"
+      },
+      "items": [
+        {
+          "org": "FPT Software",
+          "role": "Software Engineer",
+          "date": "",
+          "points": [
+            {
+              "en": "Wrote bare-metal drivers and a UART firmware-update bootloader on NXP S32K144 (ARM Cortex-M4)",
+              "vi": "Viết driver bare-metal và bootloader cập nhật firmware qua UART trên NXP S32K144 (ARM Cortex-M4)"
+            }
+          ]
+        }
+      ]
+    },
+    "skills": {
+      "enabled": true,
+      "title": {
+        "en": "Skills",
+        "vi": "Kỹ năng"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "Embedded & Electronics",
+            "vi": "Nhúng & Điện tử"
+          },
+          "items": [
+            "C/C++",
+            "ARM Cortex-M (NXP S32K144): GPIO, UART, Timer, NVIC, Flash",
+            "Bootloader / firmware update (S-record, staged flash)",
+            "ESP32 (ESP-IDF)",
+            "Bluetooth Low Energy (GATT)",
+            "Qt / QML",
+            "Sensors & IoT monitoring",
+            "Power electronics (flyback), MATLAB/Simulink",
+            "CMake, Linux"
+          ]
+        },
+        {
+          "label": {
+            "en": "Automation & Electrical",
+            "vi": "Tự động hóa & Điện"
+          },
+          "items": [
+            "PLC (Siemens TIA Portal V16)",
+            "SCADA / HMI",
+            "Control panel wiring",
+            "AutoCAD 2D/3D, P&ID",
+            "Reading technical drawings"
+          ]
+        },
+        {
+          "label": {
+            "en": "AI & Automation",
+            "vi": "AI & Tự động hóa quy trình"
+          },
+          "items": [
+            "Python (automation scripts, data parsing)",
+            "OpenCV",
+            "Image processing",
+            "Machine learning, reinforcement learning"
+          ]
+        },
+        {
+          "label": {
+            "en": "Software & Web",
+            "vi": "Phần mềm & Web"
+          },
+          "items": [
+            "Git / GitHub"
+          ]
+        }
+      ],
+      "soft": {
+        "label": {
+          "en": "Soft Skills",
+          "vi": "Kỹ năng mềm"
+        },
+        "items": [
+          {
+            "title": {
+              "en": "Self-learning & Adaptability",
+              "vi": "Tự học & Thích nghi"
+            },
+            "text": {
+              "en": "Learns through personal projects in embedded systems and IoT.",
+              "vi": "Tự học qua các dự án cá nhân về nhúng và IoT."
+            }
+          },
+          {
+            "title": {
+              "en": "Problem-solving",
+              "vi": "Giải quyết vấn đề"
+            },
+            "text": {
+              "en": "Debugs device communication and firmware in embedded projects.",
+              "vi": "Kiểm tra lỗi giao tiếp thiết bị và firmware trong các dự án nhúng."
+            }
+          },
+          {
+            "title": {
+              "en": "Clear Communication",
+              "vi": "Giao tiếp rõ ràng"
+            },
+            "text": {
+              "en": "Discusses technical work with colleagues and clients.",
+              "vi": "Trao đổi công việc kỹ thuật với đồng nghiệp và khách hàng."
+            }
+          }
+        ]
+      }
+    },
+    "interests": {
+      "enabled": true,
+      "title": {
+        "en": "Interests",
+        "vi": "Sở thích"
+      },
+      "items": [
+        {
+          "label": {
+            "en": "Small things, made by hand",
+            "vi": "Những món đồ tự tay làm"
+          },
+          "desc": {
+            "en": "I like finding out how a device works, then adding a small twist to make it more useful. A quick idea has a habit of turning into a few components and another look at the datasheet.",
+            "vi": "Hay tò mò xem một món đồ hoạt động ra sao, rồi thử làm nó hữu ích hơn một chút. Một ý tưởng nhỏ thường kéo theo vài linh kiện và thêm một lần đọc datasheet."
+          }
+        },
+        {
+          "label": {
+            "en": "Music to my own taste",
+            "vi": "Âm nhạc theo gu riêng"
+          },
+          "desc": {
+            "en": "I also love music. The DIY habit seems to follow me into the playlist: I use AI to make tracks in the genres I enjoy, then share them on Suno.",
+            "vi": "Mình còn thích âm nhạc. Và có vẻ thói quen DIY không chịu dừng ở mấy món đồ: đến nhạc cũng muốn tự làm theo gu riêng, với AI hỗ trợ. Những thử nghiệm ấy có trên Suno."
+          },
+          "links": [
+            {
+              "url": "https://suno.com/@duyj418",
+              "label": {
+                "en": "Listen directly on Suno",
+                "vi": "Nghe trực tiếp trên Suno"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "certificates": {
+      "enabled": true,
+      "title": {
+        "en": "Certificates",
+        "vi": "Chứng chỉ"
+      },
+      "subtitle": {
+        "en": "Names and ID numbers are hidden.",
+        "vi": "Đã che họ tên và mã số."
+      },
+      "groups": [
+        {
+          "title": {
+            "en": "IT & Office",
+            "vi": "Tin học"
+          },
+          "items": [
+            {
+              "name": "MOS Excel 2016",
+              "desc": {
+                "en": "Microsoft Office Specialist — Jan 2020",
+                "vi": "Microsoft Office Specialist — 01/2020"
+              },
+              "id": "mos-excel-2016",
+              "thumbnail": "profile/cert-previews/mos-excel-2016-thumb.jpg",
+              "pages": [
+                "profile/cert-previews/mos-excel-2016-1.jpg"
+              ],
+              "masked": true
+            },
+            {
+              "name": "MOS PowerPoint 2016",
+              "desc": {
+                "en": "Microsoft Office Specialist — Jul 2020",
+                "vi": "Microsoft Office Specialist — 07/2020"
+              },
+              "id": "mos-powerpoint-2016",
+              "thumbnail": "profile/cert-previews/mos-powerpoint-2016-thumb.jpg",
+              "pages": [
+                "profile/cert-previews/mos-powerpoint-2016-1.jpg"
+              ],
+              "masked": true
+            },
+            {
+              "name": "MOS Word 2010",
+              "desc": {
+                "en": "Microsoft Office Specialist — Jun 2019",
+                "vi": "Microsoft Office Specialist — 06/2019"
+              },
+              "id": "mos-word-2010",
+              "thumbnail": "profile/cert-previews/mos-word-2010-thumb.jpg",
+              "pages": [
+                "profile/cert-previews/mos-word-2010-1.jpg"
+              ],
+              "masked": true
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "AI",
+            "vi": "Trí tuệ nhân tạo"
+          },
+          "items": [
+            {
+              "name": "AI Augmented Engineer for Developer",
+              "desc": {
+                "en": "FPT Software LevelUp — Nov 2025",
+                "vi": "FPT Software LevelUp — 11/2025"
+              },
+              "id": "fpt-ai-augmented-engineer-2025",
+              "thumbnail": "profile/cert-previews/fpt-ai-augmented-engineer-2025-thumb.jpg",
+              "pages": [
+                "profile/cert-previews/fpt-ai-augmented-engineer-2025-1.jpg"
+              ],
+              "masked": true
+            },
+            {
+              "name": "Leading with Generative AI",
+              "desc": {
+                "en": "Harvard Business Impact × FPT Software — Oct 2025",
+                "vi": "Harvard Business Impact × FPT Software — 10/2025"
+              },
+              "id": "hbi-leading-with-generative-ai-2025",
+              "thumbnail": "profile/cert-previews/hbi-leading-with-generative-ai-2025-thumb.jpg",
+              "pages": [
+                "profile/cert-previews/hbi-leading-with-generative-ai-2025-1.jpg"
+              ],
+              "masked": true
+            },
+            {
+              "name": "Introduction to AI Agents",
+              "desc": {
+                "en": "DataCamp — Oct 2025",
+                "vi": "DataCamp — 10/2025"
+              },
+              "id": "datacamp-intro-to-ai-agents",
+              "thumbnail": "profile/cert-previews/datacamp-intro-to-ai-agents-thumb.jpg",
+              "pages": [
+                "profile/cert-previews/datacamp-intro-to-ai-agents-1.jpg"
+              ],
+              "masked": true
+            },
+            {
+              "name": "Understanding Prompt Engineering",
+              "desc": {
+                "en": "DataCamp — Oct 2025",
+                "vi": "DataCamp — 10/2025"
+              },
+              "id": "datacamp-prompt-engineering",
+              "thumbnail": "profile/cert-previews/datacamp-prompt-engineering-thumb.jpg",
+              "pages": [
+                "profile/cert-previews/datacamp-prompt-engineering-1.jpg"
+              ],
+              "masked": true
+            },
+            {
+              "name": "Understanding ChatGPT",
+              "desc": {
+                "en": "DataCamp — Oct 2025",
+                "vi": "DataCamp — 10/2025"
+              },
+              "id": "datacamp-understanding-chatgpt",
+              "thumbnail": "profile/cert-previews/datacamp-understanding-chatgpt-thumb.jpg",
+              "pages": [
+                "profile/cert-previews/datacamp-understanding-chatgpt-1.jpg"
+              ],
+              "masked": true
+            }
+          ]
+        }
+      ]
+    },
+    "tools": {
+      "enabled": true,
+      "title": {
+        "en": "Small DIY corner",
+        "vi": "Góc DIY nho nhỏ"
+      },
+      "subtitle": {
+        "en": "A few small things I build for fun: browser tools for tinkering with ESP32, ARM boards and BLE gadgets.",
+        "vi": "Một vài thú vui nho nhỏ của tôi trong DIY: công cụ chạy trên trình duyệt để vọc ESP32, kit ARM và thiết bị BLE."
+      },
+      "page": "tools.html",
+      "items": [
+        {
+          "id": "dns",
+          "badge": "DNS",
+          "name": {
+            "en": "ESP32-S3 DNS Sinkhole Lab",
+            "vi": "Phòng thử chặn DNS cho ESP32-S3"
+          },
+          "desc": {
+            "en": "Ad & tracker blocking for an ESP32-S3 DNS server",
+            "vi": "Chặn quảng cáo, tracker bằng DNS trên ESP32-S3"
+          }
+        },
+        {
+          "id": "srec",
+          "badge": "S19",
+          "name": {
+            "en": "S-Record Inspector",
+            "vi": "Kiểm tra file S-Record"
+          },
+          "desc": {
+            "en": "Check firmware S-record files like a bootloader",
+            "vi": "Kiểm tra file firmware S-record như bootloader"
+          }
+        },
+        {
+          "id": "serial",
+          "badge": "UART",
+          "name": {
+            "en": "Web Serial Console",
+            "vi": "Terminal Web Serial"
+          },
+          "desc": {
+            "en": "UART terminal in the browser",
+            "vi": "Terminal UART ngay trên trình duyệt"
+          }
+        },
+        {
+          "id": "ble",
+          "badge": "BLE",
+          "name": {
+            "en": "BLE GATT Explorer",
+            "vi": "Trình duyệt GATT cho BLE"
+          },
+          "desc": {
+            "en": "Peek into Bluetooth LE gadgets",
+            "vi": "Vọc service của thiết bị Bluetooth LE"
+          }
+        }
+      ]
+    }
+  }
+}
