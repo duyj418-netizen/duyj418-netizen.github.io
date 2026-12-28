@@ -84,7 +84,7 @@
           "name": "Driving Assistant Simulation",
           "desc": {
             "en": "A console simulation in C++17. The driver logs in with a personal code and can set three safe-speed levels. An enum keeps track of the gear (P, R, N or D), and the program warns when the car goes too fast. Data is saved to a binary file.",
-            "vi": "Chương trình mô phỏng trên console, viết bằng C++17. Người lái đăng nhập bằng mã cá nhân và chỉnh được ba mức tốc độ an toàn. Số P/R/N/D chạy bằng máy trạng thái enum, có cảnh báo tốc độ. Dữ liệu lưu ở file nhị phân."
+            "vi": "Chương trình mô phỏng trên console, viết bằng C++17. Người lái đăng nhập bằng mã cá nhân và chỉnh được ba mức tốc độ an toàn. Vị trí số P/R/N/D lưu bằng enum, chạy quá tốc độ thì chương trình cảnh báo. Dữ liệu lưu ở file nhị phân."
           },
           "tech": "C++17, OOP, enum state machine, binary file I/O",
           "tags": [
