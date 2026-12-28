@@ -262,24 +262,11 @@
       ]
     },
     "experience": {
-      "enabled": true,
-      "title": {
-        "en": "Experience",
-        "vi": "Kinh nghiệm"
-      },
-      "items": [
-        {
-          "org": "FPT Software",
-          "role": "Software Engineer",
-          "date": "",
-          "points": [
-            {
-              "en": "Wrote bare-metal drivers and a UART firmware-update bootloader on NXP S32K144 (ARM Cortex-M4)",
-              "vi": "Viết driver bare-metal và bootloader cập nhật firmware qua UART trên NXP S32K144 (ARM Cortex-M4)"
-            }
-          ]
-        }
-      ]
+      "enabled": false,
+      "sectionTitle": {
+        "en": "Skills & Interests",
+        "vi": "Kỹ năng & Sở thích"
+      }
     },
     "skills": {
       "enabled": true,

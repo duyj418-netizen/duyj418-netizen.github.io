@@ -49,7 +49,7 @@ function buildNav(sections) {
   const map = [
     ["about", "#info", "nav_about"],
     ["projects", "#projects", "nav_projects"],
-    ["experience", "#resume", "nav_resume"],
+    ["skills", "#resume", "nav_resume"],
     ["publications", "#publications", "nav_publications"],
     ["certificates", "#certs", "nav_certs"],
     ["gallery", "#gallery", "nav_gallery"],

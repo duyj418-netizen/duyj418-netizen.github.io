@@ -2,7 +2,7 @@
 const UI_STRINGS = {
   en: {
     nav_about: "About",
-    nav_resume: "Experience",
+    nav_resume: "Skills",
     nav_certs: "Certificates",
     nav_projects: "Projects",
     nav_tools: "Tools",
@@ -36,7 +36,7 @@ const UI_STRINGS = {
   },
   vi: {
     nav_about: "Giới thiệu",
-    nav_resume: "Kinh nghiệm",
+    nav_resume: "Kỹ năng",
     nav_certs: "Chứng chỉ",
     nav_projects: "Dự án",
     nav_tools: "Công cụ",
